@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://bag7eq52y3vd6"]
+
+[ext_resource type="Script" uid="uid://dnihamncscohi" path="res://character_body_3d.gd" id="1_noarx"]
+[ext_resource type="Texture2D" uid="uid://c735jfifd3s0b" path="res://icon.svg" id="2_a0tk4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r3fl7"]
+radius = 1.6123047
+height = 3.491211
+
+[node name="Node3D" type="Node3D"]
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.057671785)
+script = ExtResource("1_noarx")
+
+[node name="Sprite3D" type="Sprite3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9952155, 0.09770449, 0, -0.09770449, 0.9952155, -0.021763802, -0.06255674, 0.08864713)
+texture = ExtResource("2_a0tk4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025146484, 0)
+shape = SubResource("CapsuleShape3D_r3fl7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="CharacterBody3D/CollisionShape3D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-795, -132)
